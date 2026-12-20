@@ -1,0 +1,268 @@
+{
+  "proyecto": "Control predictivo de pH en la fermentación de almidón agrio de yuca",
+  "origen": "CRISP-DM Fase 4 (Modelado) v2 — Universidad del Cauca",
+  "atributos": [
+    "tiempo_h",
+    "temperatura_c",
+    "ph_lag1",
+    "ph_lag2",
+    "T_lag1",
+    "T_lag2",
+    "T_lag3",
+    "dph_dt_lag1",
+    "acidez_est_lag1",
+    "error_seguimiento_lag1",
+    "alerta_clostridium",
+    "en_banda_lag1"
+  ],
+  "escalados": [
+    "tiempo_h",
+    "temperatura_c",
+    "ph_lag1",
+    "ph_lag2",
+    "T_lag1",
+    "T_lag2",
+    "T_lag3",
+    "dph_dt_lag1",
+    "acidez_est_lag1",
+    "error_seguimiento_lag1"
+  ],
+  "objetivo": "ph",
+  "K0": 3,
+  "semilla": 42,
+  "ruido_sensor": 0.0099,
+  "horizonte_mpc": 15,
+  "entrenado_con": {
+    "lotes": 16,
+    "filas": 5696,
+    "nota": "Train + Val; los 4 lotes de prueba no intervienen en el ajuste"
+  },
+  "modelo_recomendado": "NARX polinómico G2",
+  "modelos": {
+    "Ridge": {
+      "tipo": "ridge",
+      "alpha": 0.1
+    },
+    "NARX polinómico G2": {
+      "tipo": "narx2",
+      "alpha": 0.1
+    },
+    "MLP (tanh)": {
+      "tipo": "mlp",
+      "hidden": 8,
+      "alpha": 0.0001
+    },
+    "Persistencia": {
+      "tipo": "persistencia"
+    }
+  },
+  "banda_objetivo": [
+    3.5,
+    4.0
+  ],
+  "limite_temperatura": [
+    28.0,
+    35.0
+  ],
+  "acidez": {
+    "intercepto": 0.3,
+    "pendiente": 0.576
+  },
+  "paso_h": 0.0833,
+  "rangos": {
+    "tiempo_h": [
+      0.3333,
+      29.75
+    ],
+    "temperatura_c": [
+      14.6512,
+      35.3513
+    ],
+    "ph_lag1": [
+      3.7489,
+      6.6048
+    ],
+    "ph_lag2": [
+      3.7493,
+      6.6116
+    ],
+    "T_lag1": [
+      14.6512,
+      35.3513
+    ],
+    "T_lag2": [
+      14.6512,
+      35.3513
+    ],
+    "T_lag3": [
+      14.6512,
+      35.3513
+    ],
+    "dph_dt_lag1": [
+      -0.5489,
+      0.3745
+    ],
+    "acidez_est_lag1": [
+      0.3084,
+      1.9483
+    ],
+    "error_seguimiento_lag1": [
+      -0.0749,
+      1.9893
+    ],
+    "alerta_clostridium": [
+      0.0,
+      0.0
+    ],
+    "en_banda_lag1": [
+      0.0,
+      1.0
+    ]
+  },
+  "ejemplo_paso": {
+    "tiempo_h": 20.0,
+    "ph_lag1": 4.01,
+    "ph_lag2": 4.01,
+    "ph0": 6.63,
+    "ph_ref": 4.06,
+    "T": [
+      32.1,
+      32.0,
+      32.0,
+      32.0
+    ]
+  },
+  "particion": {
+    "train": [
+      [
+        "LOTE_ANON_05",
+        "sin"
+      ],
+      [
+        "LOTE_ANON_03",
+        "sin"
+      ],
+      [
+        "LOTE_ANON_04",
+        "sin"
+      ],
+      [
+        "LOTE_ANON_09",
+        "pid"
+      ],
+      [
+        "LOTE_ANON_06",
+        "pid"
+      ],
+      [
+        "LOTE_ANON_07",
+        "pid"
+      ],
+      [
+        "LOTE_ANON_13",
+        "mpc_rampa"
+      ],
+      [
+        "LOTE_ANON_15",
+        "mpc_rampa"
+      ],
+      [
+        "LOTE_ANON_11",
+        "mpc_rampa"
+      ],
+      [
+        "LOTE_ANON_18",
+        "mpc_ref"
+      ],
+      [
+        "LOTE_ANON_20",
+        "mpc_ref"
+      ],
+      [
+        "LOTE_ANON_16",
+        "mpc_ref"
+      ]
+    ],
+    "val": [
+      [
+        "LOTE_ANON_02",
+        "sin"
+      ],
+      [
+        "LOTE_ANON_08",
+        "pid"
+      ],
+      [
+        "LOTE_ANON_12",
+        "mpc_rampa"
+      ],
+      [
+        "LOTE_ANON_19",
+        "mpc_ref"
+      ]
+    ],
+    "test": [
+      [
+        "LOTE_ANON_01",
+        "sin"
+      ],
+      [
+        "LOTE_ANON_10",
+        "pid"
+      ],
+      [
+        "LOTE_ANON_14",
+        "mpc_rampa"
+      ],
+      [
+        "LOTE_ANON_17",
+        "mpc_ref"
+      ]
+    ]
+  },
+  "arx": {
+    "na": 1,
+    "nb": 3,
+    "nk": 1,
+    "a": [
+      -0.9937711256506915
+    ],
+    "b": [
+      -0.0009413300556337944,
+      0.0005309558152931981,
+      -0.0005681939580307987
+    ],
+    "c": 0.051103548703428814,
+    "nrmse_val": 80.57,
+    "nrmse_sin_u": 21.01,
+    "ganancia": -0.157,
+    "ts_s": 5.0
+  },
+  "mock": {
+    "ph0": 6.61,
+    "ph_inf": 3.55,
+    "T_opt": 35.0,
+    "w_low": 9.5,
+    "w_high": 3.0,
+    "mu0": 2.8e-05,
+    "T_riesgo": 35.5,
+    "tau_s": 1800,
+    "k_calentador": 0.00014,
+    "escala_tiempo": 60
+  },
+  "mpc": {
+    "np": 15,
+    "nc": 5,
+    "q": 1.0,
+    "lam": 0.001,
+    "ph_objetivo": 3.75,
+    "u_min": 28.0,
+    "u_max": 35.0,
+    "disturbance_gain": 0.05,
+    "solve_ms": [
+      1.08,
+      0.21,
+      2.84
+    ]
+  }
+}
